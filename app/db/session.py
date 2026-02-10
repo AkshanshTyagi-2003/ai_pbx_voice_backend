@@ -4,10 +4,8 @@ from sqlalchemy.orm import sessionmaker
 
 from app.db.models import Base
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql+asyncpg://postgres:postgres@localhost:5432/articence",
-)
+# Use SQLite for quick demo (no PostgreSQL needed)
+DATABASE_URL = "sqlite+aiosqlite:///./demo.db"
 
 engine = create_async_engine(
     DATABASE_URL,
